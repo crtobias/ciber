@@ -1,0 +1,32 @@
+.tile {
+  position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; gap: 8px;
+  min-height: 152px; min-width: 0; padding: 16px; text-align: left; background: var(--surface);
+  border: 1px solid transparent; border-radius: var(--radius); transition: transform 140ms var(--ease);
+}
+.tile:active { transform: scale(0.98); }
+.tile:hover { border-color: var(--muted); }
+.tile[aria-pressed='true'] { outline: 3px solid var(--text); outline-offset: 2px; }
+.level { position: absolute; inset: 0; z-index: -1; transform-origin: left; transition: transform 1s linear; }
+.free { background: transparent; border-color: var(--line); }
+.free .figure, .free .name svg { color: var(--muted); }
+.prepaid .level { background: var(--prepaid); }
+.open .level { background: var(--open); }
+.soon, .due { color: var(--ink); }
+.soon { background: #b98420; }
+.soon .level { background: var(--soon); }
+.due .level { background: var(--due); }
+.name { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-width: 0; font-size: 20px; }
+.name b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.name svg { flex: none; }
+.figure { align-self: center; font-size: 32px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.foot { font-size: 14px; min-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; }
+
+.panel { display: grid; align-content: start; gap: 16px; padding: 24px; background: var(--surface); overflow-y: auto; }
+.panel header { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-width: 0; }
+.panel h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; border-radius: var(--radius); color: var(--muted); }
+.close:hover { background: var(--raised); color: var(--text); }
+.big { font-size: 48px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.explain { color: var(--muted); }
+.move { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px; }

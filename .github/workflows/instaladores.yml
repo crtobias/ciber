@@ -1,0 +1,76 @@
+name: Instaladores
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            puesto/target
+          key: cargo-windows-${{ hashFiles('puesto/Cargo.lock') }}
+      - run: npm ci
+      - run: npm run check
+      - run: npm test -w caja
+      - run: cargo test -p nucleo
+        working-directory: puesto
+      - name: Instalador de Ciber Puesto
+        run: npx tauri build
+        working-directory: puesto
+      - name: Instalador de Ciber Caja
+        shell: pwsh
+        run: |
+          npm run package -w caja
+          $makensis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (-not (Test-Path $makensis)) { choco install nsis -y --no-progress }
+          $version = (Get-Content puesto/package.json | ConvertFrom-Json).version
+          & $makensis "/DVERSION=$version" caja/instalador/caja.nsi
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force instaladores | Out-Null
+          Move-Item caja/instalador/Ciber-Caja-instalador.exe instaladores/
+          Copy-Item puesto/target/release/bundle/nsis/*-setup.exe instaladores/Ciber-Puesto-instalador.exe
+      - name: Instalar y probar el bloqueo
+        shell: pwsh
+        run: ./pruebas/windows.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas
+          path: pruebas/capturas
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instaladores
+          path: instaladores
+
+  publicar:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: instaladores
+          path: instaladores
+      - run: gh release create "$GITHUB_REF_NAME" instaladores/*.exe --title "Ciber $GITHUB_REF_NAME" --notes-file pruebas/notas-de-version.md
+        env:
+          GH_TOKEN: ${{ github.token }}

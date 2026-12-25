@@ -1,0 +1,12 @@
+{
+  "name": "ciber",
+  "private": true,
+  "type": "module",
+  "workspaces": ["caja", "puesto"],
+  "scripts": {
+    "start": "npm start -w caja",
+    "test": "npm test -w caja && npm run test:rust -w puesto",
+    "check": "npm run check -w caja && npm run check -w puesto",
+    "installer": "npm run installer -w puesto"
+  }
+}

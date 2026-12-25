@@ -1,0 +1,21 @@
+:root {
+  --bg: #12110f; --surface: #1d1b18; --raised: #2a2723; --line: #45403a; --text: #f3efe8; --muted: #aba498;
+  --soon: #f2b441; --due: #f4755b; --prepaid: #24513d; --open: #28486b; --ink: #12110f; --radius: 8px;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: dark; font-family: 'Archivo Variable', system-ui, sans-serif; font-size: 16px;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body, #root { height: 100%; }
+body { background: var(--bg); color: var(--text); line-height: 1.4; overflow: hidden; user-select: none; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+button {
+  min-height: 44px; padding: 8px 16px; background: transparent; border: 1px solid var(--line); border-radius: var(--radius);
+  font-weight: 600; cursor: pointer; transition: transform 140ms var(--ease);
+}
+button:active:not(:disabled) { transform: scale(0.98); }
+button:disabled { opacity: 0.45; cursor: default; }
+button.primary { background: var(--text); color: var(--ink); border-color: var(--text); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+input { min-height: 48px; width: 100%; padding: 8px 12px; font-size: 20px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); user-select: text; }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }

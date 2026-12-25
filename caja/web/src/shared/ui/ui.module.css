@@ -1,0 +1,36 @@
+.button {
+  min-height: 44px; padding: 8px 16px; border: 1px solid transparent; border-radius: var(--radius);
+  font-weight: 600; transition: transform 140ms var(--ease), background-color 140ms var(--ease);
+}
+.button:active:not(:disabled) { transform: scale(0.98); }
+.button:disabled { opacity: 0.45; }
+.primary { background: var(--text); color: var(--ink); }
+.primary:hover:not(:disabled) { background: #fff; }
+.plain { background: var(--raised); border-color: var(--line); }
+.plain:hover:not(:disabled) { background: #37332e; }
+.quiet { background: transparent; border-color: var(--line); }
+.quiet:hover:not(:disabled) { background: var(--raised); }
+.danger { background: var(--due); color: var(--ink); }
+
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label, .choice legend { font-size: 14px; color: var(--muted); padding: 0; }
+.field small { font-size: 14px; color: var(--muted); }
+.field input, .field select {
+  width: 100%; min-height: 44px; padding: 8px 12px; background: var(--bg);
+  border: 1px solid var(--line); border-radius: var(--radius); font-variant-numeric: tabular-nums;
+}
+.field input:hover, .field select:hover { border-color: var(--muted); }
+
+.choice { border: 0; padding: 0; min-width: 0; }
+.choice > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; margin-top: 4px; }
+.choice label { position: relative; display: grid; cursor: pointer; }
+.choice input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.choice span {
+  display: grid; align-content: center; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line);
+  border-radius: var(--radius); font-weight: 600; transition: background-color 140ms var(--ease);
+}
+.choice small { font-size: 14px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.choice label:hover span { background: var(--raised); }
+.choice input:checked + span { background: var(--text); color: var(--ink); border-color: var(--text); }
+.choice input:checked + span small { color: #57514a; }
+.choice input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 2px; }

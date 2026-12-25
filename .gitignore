@@ -1,0 +1,10 @@
+node_modules
+dist
+target
+gen
+datos
+.env
+.DS_Store
+instaladores
+CLAUDE.local.md
+caja/paquete

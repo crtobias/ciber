@@ -1,0 +1,4 @@
+.setup { display: grid; align-content: center; gap: 16px; height: 100%; padding: 32px; }
+.setup h1 { font-size: 32px; font-weight: 600; line-height: 1.1; }
+.setup p { color: var(--muted); }
+.setup .error { color: var(--due); font-weight: 600; }

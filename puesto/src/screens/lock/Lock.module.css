@@ -1,0 +1,11 @@
+.lock { display: grid; grid-template-rows: 1fr auto; height: 100%; padding: 5vmin; transition: background-color 300ms var(--ease); }
+.lock[data-calling='true'] { background: var(--due); color: var(--ink); }
+.lock header { display: flex; justify-content: flex-end; align-items: flex-start; gap: 24px; }
+.lock header > p { margin-right: auto; padding: 10px 0; }
+.message h1 { font-size: min(24vw, 44vh); font-weight: 700; line-height: 0.86; letter-spacing: -0.04em; margin-left: -0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: 0.08em; }
+.message p { margin-top: 3vmin; font-size: max(24px, 4.4vmin); font-weight: 500; line-height: 1.2; }
+.adminToggle { border-color: transparent; font-weight: 400; opacity: 0.72; }
+.adminToggle:hover { opacity: 1; }
+.admin { display: grid; gap: 16px; width: 400px; padding: 24px; background: var(--surface); color: var(--text); border-radius: var(--radius); }
+.admin > p { color: var(--due); font-weight: 600; }
+.admin > div { display: grid; gap: 8px; }
