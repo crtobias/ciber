@@ -13,7 +13,7 @@ use std::{
 };
 
 use nucleo::{config::ConfigFile, connection::Client};
-use tauri::{App, Emitter, Manager, WindowEvent};
+use tauri::{App, DeviceEventFilter, Emitter, Manager, WindowEvent};
 
 const TICK: Duration = Duration::from_millis(250);
 const REPEAT: Duration = Duration::from_secs(2);
@@ -50,6 +50,7 @@ fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
 
 fn main() {
     tauri::Builder::default()
+        .device_event_filter(DeviceEventFilter::Always)
         .plugin(tauri_plugin_single_instance::init(|_, _, _| {}))
         .setup(setup)
         .on_window_event(|window, event| {

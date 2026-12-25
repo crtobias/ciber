@@ -11,6 +11,13 @@ public static class Desk {
   [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
   [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr window, out uint process);
   [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr window, out Rect rect);
+  [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
+  [DllImport("user32.dll")] static extern void mouse_event(uint flags, uint x, uint y, uint data, UIntPtr extra);
+  public static void Click(int x, int y) {
+    SetCursorPos(x, y);
+    mouse_event(2, 0, 0, 0, UIntPtr.Zero);
+    mouse_event(4, 0, 0, 0, UIntPtr.Zero);
+  }
   [DllImport("user32.dll")] static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);
   public static uint Owner() { uint id; GetWindowThreadProcessId(GetForegroundWindow(), out id); return id; }
   public static int Width() { Rect r; GetWindowRect(GetForegroundWindow(), out r); return r.Right - r.Left; }
@@ -32,7 +39,11 @@ function Save-Shot($name) {
 function Wait-Until($what, $check, $seconds = 20) {
   $limit = (Get-Date).AddSeconds($seconds)
   while (-not (& $check)) {
-    if ((Get-Date) -gt $limit) { Save-Shot 'falla'; throw "No pasó: $what" }
+    if ((Get-Date) -gt $limit) {
+      Save-Shot 'falla'
+      Write-Host "Al frente: $((Get-Process -Id ([Desk]::Owner())).ProcessName), $([Desk]::Width()) px de ancho"
+      throw "No pasó: $what"
+    }
     Start-Sleep -Milliseconds 250
   }
   Write-Host "ok: $what"
@@ -86,6 +97,14 @@ Wait-Until 'la PC se bloquea sola al terminar el tiempo' { Test-Locked } 75
 Start-Sleep 1
 Save-Shot '3-terminada'
 
-Stop-Process $puesto
+$area = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+$margin = [int]([Math]::Min($area.Width, $area.Height) * 0.05)
+[Desk]::Click($area.Width - $margin - 57, $margin + 20)
+Start-Sleep 1
+Save-Shot '4-administrador'
+foreach ($digit in '246810'.ToCharArray()) { [Desk]::Press([byte][char]$digit) }
+[Desk]::Press(0x0D)
+Wait-Until 'el PIN de administrador cierra el programa' { $puesto.HasExited }
+
 if (-not $notepad.HasExited) { Stop-Process $notepad }
 Write-Host 'Todo bien'
