@@ -1,6 +1,7 @@
 {
   "name": "ciber",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "workspaces": ["caja", "puesto"],
   "scripts": {

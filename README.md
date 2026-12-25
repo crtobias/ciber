@@ -138,3 +138,7 @@ La caja abre en http://localhost:4100 y anda en Windows, macOS y Linux. Las PCs 
 La conexión entre la caja y las PCs va sin cifrar: está pensada para la red del local. No abras el puerto 4101 a internet.
 
 </details>
+
+## Licencia
+
+Ciber es gratis. Podés usarlo, cambiarlo y compartirlo, incluso para ganar plata, siempre que dejes el aviso de la licencia. Va sin garantía. El texto completo está en [LICENSE](LICENSE) (licencia MIT).
